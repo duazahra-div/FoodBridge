@@ -48,3 +48,11 @@ def validate_registration(email, password, full_name, role, organization_name) -
     if role in ("provider", "ngo") and not (organization_name and organization_name.strip()):
         errors.append("Organization name is required for providers and NGOs.")
     return errors
+
+def validate_donation(food_name, location) -> list:
+    errors = []
+    if not food_name or not food_name.strip():
+        errors.append("Food name is required.")
+    if not location or not location.strip():
+        errors.append("Pickup location is required.")
+    return errors

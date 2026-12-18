@@ -1,6 +1,6 @@
 """FoodBridge entry point (Phase 2: authentication)."""
 import streamlit as st
-
+from donations.views import show_donation_form
 from authentication.auth import get_current_user, login_user, logout_user, register_user
 from authentication.user_management import update_profile
 from config import APP_NAME, APP_TAGLINE, missing_required_settings
@@ -74,8 +74,10 @@ def show_dashboard(user):
             st.rerun()
 
     st.subheader(f"Welcome, {user['full_name']}!")
-    st.info(f"You are logged in as: **{ROLE_LABELS[user['role']]}**. "
-            "Your role dashboard will appear here in later phases.")
+    if user["role"] in ("provider", "individual"):
+        show_donation_form(user)
+    else:
+        st.info("Donation form sirf providers aur individuals ke liye hai.")
 
     with st.expander("My profile"):
         with st.form("profile_form"):

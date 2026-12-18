@@ -26,33 +26,40 @@ def _friendly_auth_error(error: Exception) -> str:
 
 def register_user(email, password, full_name, role, organization_name, location):
     """Create an account. Returns (ok: bool, message: str)."""
+
     errors = validate_registration(email, password, full_name, role, organization_name)
+
     if errors:
         return False, " ".join(errors)
 
     client = get_supabase_client()
+
     try:
         response = client.auth.sign_up({
             "email": email.strip().lower(),
             "password": password,
-            "options": {"data": {
-                "full_name": full_name.strip(),
-                "role": role,
-                "organization_name": (organization_name or "").strip(),
-                "location": (location or "").strip(),
-            }},
+            "options": {
+                "data": {
+                    "full_name": full_name.strip(),
+                    "role": role,
+                    "organization_name": (organization_name or "").strip(),
+                    "location": (location or "").strip(),
+                }
+            },
         })
+
+        print("USER:", response.user)
+        print("IDENTITIES:", response.user.identities if response.user else None)
+
     except Exception as error:
         return False, _friendly_auth_error(error)
-
-    if response.user is None:
-        return False, "Registration failed. Please try again."
 
     # Start clean: the user logs in explicitly after registering
     try:
         client.auth.sign_out()
     except Exception:
         pass
+
     return True, "Account created! You can now log in."
 
 

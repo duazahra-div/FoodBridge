@@ -79,3 +79,52 @@ revoke all on public.users from anon;
 revoke update on public.users from authenticated;
 grant select on public.users to authenticated;
 grant update (full_name, organization_name, location) on public.users to authenticated;
+
+-- FoodBridge: donations
+create table if not exists public.donations (
+  id uuid primary key default gen_random_uuid(),
+  donor_id uuid not null references public.users(id) on delete cascade,
+  donor_name text not null,
+  food_name text not null,
+  quantity integer not null check (quantity > 0),
+  unit text not null,
+  expiry_date date not null,
+  location text not null,
+  status text not null default 'available'
+    check (status in ('available', 'requested')),
+  requested_by uuid references public.users(id),
+  requested_by_name text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.donations enable row level security;
+
+revoke all on public.donations from anon;
+revoke all on public.donations from authenticated;
+grant select on public.donations to authenticated;
+grant insert (donor_id, donor_name, food_name, quantity, unit, expiry_date, location)
+  on public.donations to authenticated;
+
+-- Sirf provider/individual apni donation add kar sakte hain
+drop policy if exists "donations_insert_donor" on public.donations;
+create policy "donations_insert_donor" on public.donations
+  for insert to authenticated
+  with check (
+    donor_id = auth.uid()
+    and exists (select 1 from public.users
+                where id = auth.uid() and role in ('provider', 'individual'))
+  );
+
+-- Donor apni donations dekhe
+drop policy if exists "donations_select_donor" on public.donations;
+create policy "donations_select_donor" on public.donations
+  for select to authenticated using (donor_id = auth.uid());
+
+-- NGO available donations aur apni requested donations dekhe
+drop policy if exists "donations_select_ngo" on public.donations;
+create policy "donations_select_ngo" on public.donations
+  for select to authenticated
+  using (
+    exists (select 1 from public.users where id = auth.uid() and role = 'ngo')
+    and (status = 'available' or requested_by = auth.uid())
+  );
