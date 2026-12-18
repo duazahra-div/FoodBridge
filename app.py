@@ -1,6 +1,8 @@
 """FoodBridge entry point (Phase 2: authentication)."""
 import streamlit as st
+from donations.views import show_flash, show_my_requests
 from donations.views import show_donation_form
+from donations.views import show_donation_form, show_my_donations, show_available_donations
 from authentication.auth import get_current_user, login_user, logout_user, register_user
 from authentication.user_management import update_profile
 from config import APP_NAME, APP_TAGLINE, missing_required_settings
@@ -74,11 +76,25 @@ def show_dashboard(user):
             st.rerun()
 
     st.subheader(f"Welcome, {user['full_name']}!")
-    if user["role"] in ("provider", "individual"):
-        show_donation_form(user)
-    else:
-        st.info("Donation form sirf providers aur individuals ke liye hai.")
 
+    if user["role"] in ("provider", "individual"):
+        donate_tab, mine_tab = st.tabs(["Donate Food", "My Donations"])
+
+        with donate_tab:
+            show_donation_form(user)
+
+        with mine_tab:
+            show_my_donations(user)
+
+    elif user["role"] == "ngo":
+        avail_tab, req_tab = st.tabs(["Available Donations", "My Requests"])
+        with avail_tab:
+            show_flash()
+            show_available_donations()
+        with req_tab:
+            show_my_requests(user)
+    else:
+        st.info("Admin panel baad mein aayega.")
     with st.expander("My profile"):
         with st.form("profile_form"):
             new_name = st.text_input("Full name", value=user["full_name"])
