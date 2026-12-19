@@ -96,6 +96,7 @@ def login_user(email, password):
         "full_name": profile["full_name"],
         "organization_name": profile.get("organization_name"),
         "location": profile.get("location"),
+        "phone": profile.get("phone") or "",
     }
     st.session_state["user"] = user
     return user, "Logged in successfully."

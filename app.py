@@ -25,9 +25,25 @@ st.markdown(
 
 
 def show_header():
-    st.markdown(f'<p class="fb-title">🌱 {APP_NAME}</p>', unsafe_allow_html=True)
-    st.markdown(f'<p class="fb-tagline">{APP_TAGLINE}</p>', unsafe_allow_html=True)
-    st.divider()
+    st.markdown(
+        f"""
+        <div style="
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(128, 128, 128, 0.25);
+            border-radius: 16px;
+            text-align: center;
+        ">
+            <div style="font-size: 2rem; font-weight: 750;">
+                🌱 FoodBridge
+            </div>
+            <div style="font-size: 1rem; opacity: 0.8; margin-top: 0.25rem;">
+                Connecting surplus food with those who need it.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def show_auth_page():
@@ -75,8 +91,16 @@ def show_dashboard(user):
             logout_user()
             st.rerun()
 
-    st.subheader(f"Welcome, {user['full_name']}!")
+    with st.container(border=True):
+     left, right = st.columns([3, 1])
 
+    with left:
+        st.markdown(f"## Welcome, {user['full_name']}!")
+        st.caption("Together, let’s connect surplus food with people who need it.")
+
+    with right:
+        st.caption("YOUR ACCOUNT")
+        st.markdown(f"### {ROLE_LABELS[user['role']]}")
     if user["role"] in ("provider", "individual"):
         donate_tab, mine_tab = st.tabs(["Donate Food", "My Donations"])
 
@@ -100,13 +124,17 @@ def show_dashboard(user):
             new_name = st.text_input("Full name", value=user["full_name"])
             new_org = st.text_input("Organization name", value=user.get("organization_name") or "")
             new_loc = st.text_input("Location", value=user.get("location") or "")
+            new_phone = st.text_input("Phone number", value=user.get("phone") or "")
             saved = st.form_submit_button("Save changes")
         if saved:
-            ok, message = update_profile(user["id"], new_name, new_org, new_loc)
+            ok, message = update_profile(
+    user["id"], new_name, new_org, new_loc, new_phone
+)
             if ok:
                 user["full_name"] = new_name.strip()
                 user["organization_name"] = new_org.strip() or None
                 user["location"] = new_loc.strip() or None
+                user["phone"] = new_phone.strip()
                 st.session_state["user"] = user
                 st.success(message)
             else:

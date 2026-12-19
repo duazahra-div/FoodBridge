@@ -9,13 +9,13 @@ def get_profile(user_id: str):
     return response.data[0] if response.data else None
 
 
-def update_profile(user_id: str, full_name: str, organization_name: str, location: str):
-    """Update editable profile fields. Returns (ok: bool, message: str).
-
-    The database only allows these three columns to change (see schema.sql).
-    """
+def update_profile(user_id, full_name, organization_name, location, phone):
+    """Update editable profile fields. Returns (ok, message)."""
     if not full_name or not full_name.strip():
         return False, "Full name cannot be empty."
+    if not phone or not phone.strip():
+        return False, "Phone number is required."
+
     try:
         client = get_supabase_client()
         response = (
@@ -24,6 +24,7 @@ def update_profile(user_id: str, full_name: str, organization_name: str, locatio
                 "full_name": full_name.strip(),
                 "organization_name": (organization_name or "").strip() or None,
                 "location": (location or "").strip() or None,
+                "phone": phone.strip(),
             })
             .eq("id", user_id)
             .execute()
