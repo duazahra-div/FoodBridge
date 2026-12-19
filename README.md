@@ -31,34 +31,6 @@ The application provides role-based dashboards, donation management, request tra
 
 ---
 
-## 🖥️ Application Screenshots
-
-Screenshots below demonstrate the FoodBridge user interface.
-
-### 1. Login Page
-"C:\Users\User\Pictures\Screenshots\Screenshot 2026-12-19 232823.png"
-### 2. Registration Page
-<!-- Add your registration screenshot here -->
-![Registration Page](screenshots/register.png)
-
-### 3. Donor Dashboard
-<!-- Add your donor dashboard screenshot here -->
-![Donor Dashboard](screenshots/donor-dashboard.png)
-
-### 4. Donation Listings
-<!-- Add your donation listings screenshot here -->
-![Donation Listings](screenshots/donations.png)
-
-### 5. NGO Dashboard
-<!-- Add your NGO dashboard screenshot here -->
-![NGO Dashboard](screenshots/ngo-dashboard.png)
-
-### 6. Donation Request Management
-<!-- Add your request management screenshot here -->
-![Request Management](screenshots/requests.png)
-
----
-
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
