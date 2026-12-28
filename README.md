@@ -1,4 +1,4 @@
-# 🍲 FoodBridge
+# FoodBridge
 ### Connecting Surplus Food with People Who Need It.
 
 FoodBridge is a web-based food donation platform built with Python and Streamlit that connects food donors with NGO's and recipient organizations.
@@ -9,7 +9,7 @@ Our goal is simple: **Reduce Food Waste. Share Food. Make a Difference.**
 
 ---
 
-## 🌟 Project Overview
+##  Project Overview
 
 FoodBridge provides a centralized platform where donors can publish surplus food donations and NGOs can discover, request, and collect available food.
 
@@ -17,21 +17,21 @@ The application provides role-based dashboards, donation management, request tra
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-- 🔐 **Authentication:** Secure email and password registration and login.
-- 👥 **Role-Based Access:** Separate dashboards for Food Providers, Individual Donors, NGOs, and Admin.
-- 🍱 **Donation Management:** Create, edit, and manage food donation listings.
-- 🔎 **Donation Discovery:** Browse, search, and filter available donations.
-- 📩 **Request Management:** NGOs can request available food donations.
-- 🔄 **Donation Tracking:** Track donation status from availability to completion.
-- 📞 **Secure Communication:** Contact details become accessible to the relevant donor and NGO only after acceptance.
-- 🗄️ **Database Integration:** Supabase authentication and PostgreSQL database.
-- 🛡️ **Data Security:** Row Level Security (RLS) policies for database access control.
+-  **Authentication:** Secure email and password registration and login.
+-  **Role-Based Access:** Separate dashboards for Food Providers, Individual Donors, NGOs, and Admin.
+-  **Donation Management:** Create, edit, and manage food donation listings.
+-  **Donation Discovery:** Browse, search, and filter available donations.
+-  **Request Management:** NGOs can request available food donations.
+-  **Donation Tracking:** Track donation status from availability to completion.
+-  **Secure Communication:** Contact details become accessible to the relevant donor and NGO only after acceptance.
+-  **Database Integration:** Supabase authentication and PostgreSQL database.
+-  **Data Security:** Row Level Security (RLS) policies for database access control.
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -44,7 +44,7 @@ The application provides role-based dashboards, donation management, request tra
 
 ---
 
-## 👥 User Roles
+##  User Roles
 
 | Role | Responsibilities |
 |---|---|
@@ -55,7 +55,7 @@ The application provides role-based dashboards, donation management, request tra
 
 ---
 
-## 🔄 Donation Workflow
+##  Donation Workflow
 
 FoodBridge follows a structured donation lifecycle:
 
@@ -77,7 +77,7 @@ Completed
 
 --------
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 FoodBridge/
@@ -110,7 +110,7 @@ FoodBridge/
 
 ------
 
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 Follow these steps to run FoodBridge locally.
 
@@ -188,7 +188,7 @@ http://localhost:8501
 
 ------
 
-## ☁️ Deployment
+##  Deployment
 
 FoodBridge can be deployed using Streamlit Community Cloud.
 
@@ -204,7 +204,7 @@ Once deployment is successful, Streamlit provides a public application URL.
 
 ------
 
-## 🔒 Security
+##  Security
 
 FoodBridge follows important security practices:
 
@@ -219,7 +219,7 @@ FoodBridge follows important security practices:
 
 ---
 
-## 🚀 Future Improvements
+##  Future Improvements
 
 Potential future enhancements include:
 
@@ -234,7 +234,7 @@ These are proposed improvements, not necessarily implemented features.
 
 ---
 
-## 🎯 Project Objective
+##  Project Objective
 
 FoodBridge aims to create a meaningful connection between food donors and organizations working to support people in need.
 
@@ -244,7 +244,7 @@ By making surplus food easier to discover and distribute, the platform promotes 
 
 ---
 
-## 👩‍💻 Development
+##  Development
 
 Built with Python, Streamlit, and Supabase.
 
