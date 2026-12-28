@@ -1,7 +1,7 @@
 # 🍲 FoodBridge
 ### Connecting Surplus Food with People Who Need It.
 
-FoodBridge is a web-based food donation platform built with Python and Streamlit that connects food donors with NGOs and recipient organizations.
+FoodBridge is a web-based food donation platform built with Python and Streamlit that connects food donors with NGO's and recipient organizations.
 
 The platform helps reduce food waste by allowing food providers and individuals to share surplus food with organizations that can distribute it to people in need.
 
@@ -75,7 +75,7 @@ Completed
 - Donors can edit available donation listings.
 - Contact details are accessible only after acceptance.
 
----
+--------
 
 ## 📁 Project Structure
 
@@ -108,7 +108,7 @@ FoodBridge/
 └── README.md
 ```
 
----
+------
 
 ## ⚙️ Installation & Setup
 
@@ -186,7 +186,7 @@ Usually:
 http://localhost:8501
 ```
 
----
+------
 
 ## ☁️ Deployment
 
@@ -202,7 +202,7 @@ FoodBridge can be deployed using Streamlit Community Cloud.
 
 Once deployment is successful, Streamlit provides a public application URL.
 
----
+------
 
 ## 🔒 Security
 
