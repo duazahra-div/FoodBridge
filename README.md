@@ -251,4 +251,6 @@ Built with Python, Streamlit, and Supabase.
 **Project:** FoodBridge  
 **Category:** Web Application / Social Impact  
 **Repository:** https://github.com/duazahra-div/FoodBridge
----
+**Running Link:**
+https://foodbridge-zhwhzl2c5kkth2wd28fd3z.streamlit.app/
+___
